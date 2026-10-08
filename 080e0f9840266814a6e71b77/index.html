@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="build" content="20261212165854">
+<meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" type="image/png" href="../icon-192.png">
+<title>متابعة التنزيل</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1f2937;--mut:#6b7280;--pri:#1e3a5f;--line:#e2e8f2;--up:#2f7d5c;--dn:#b91c1c;--warn:#fff1e6;}
+:root[data-theme=dark]{--bg:#10151d;--card:#18202c;--ink:#e5e9f0;--mut:#9aa6b8;--pri:#7fb0ff;--line:#2a3547;--up:#52b58c;--dn:#f08585;--warn:#2b2018;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;}
+.wrap{max-width:640px;margin:0 auto;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:1.2rem;margin:0;color:var(--pri)}
+.theme{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+input,select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ctl{display:flex;gap:8px;margin-bottom:10px}.ctl select{flex:0 0 46%}
+@media(max-width:420px){.ctl{flex-direction:column}.ctl select{flex:none}}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;line-height:1.8;font-size:.92rem;color:var(--mut)}.how b{color:var(--pri)}
+.thr{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap;font-size:.85rem;color:var(--mut)}.thr button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;cursor:pointer}.thr button.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sum b{font-size:1.5rem;color:var(--pri)}.sum small{color:var(--mut)}
+.list{display:flex;flex-direction:column;gap:6px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.r1{display:flex;align-items:center;gap:10px}
+.rk{color:var(--mut);font-size:.8rem;min-width:1.7em;text-align:center}
+.nm{flex:1;font-weight:600;line-height:1.35}.nm small{display:block;color:var(--mut);font-weight:400;font-size:.78rem}
+.pc{font-weight:700;white-space:nowrap;color:var(--dn)}
+.shb{display:block;margin-top:8px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.rt{margin-top:4px;font-size:.8rem;font-weight:700;color:#15803d}:root[data-theme=dark] .rt{color:#86efac}
+.iv{margin-top:4px;font-size:.8rem;font-weight:700;color:#b45309}:root[data-theme=dark] .iv{color:#fbbf24}
+.setb{display:block;margin-top:2px;font-size:.68rem;font-weight:700;color:#6d28d9}:root[data-theme=dark] .setb{color:#c4b5fd}
+.st{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}.st div{background:var(--bg);border-radius:8px;padding:5px 8px}.st small{display:block;color:var(--mut);font-size:.72rem}.st b{font-size:1.3rem}
+.st div:first-child{background:#fff1d6;border:2px solid #f0a42b}.st div:first-child small{color:#8a5a00;font-weight:700}.st div:first-child b{font-size:1.6rem;color:#b45309}:root[data-theme=dark] .st div:first-child{background:#3a2a10;border-color:#c98a1d}:root[data-theme=dark] .st div:first-child small{color:#f3c36b}:root[data-theme=dark] .st div:first-child b{color:#ffb84d}
+.ft{margin-top:6px;font-size:.82rem;color:var(--mut)}
+.ck{width:24px;height:24px;flex:0 0 auto;accent-color:var(--up);cursor:pointer;margin:0}.it.done{background:#e3f4ea;border-color:#9fd3b5;opacity:.75}:root[data-theme=dark] .it.done{background:#16301f;border-color:#2f6b47}.it.done .nm{text-decoration:line-through;text-decoration-thickness:1px}
+.note,.err{color:var(--mut);text-align:center;padding:14px;font-size:.92rem}.err{color:var(--dn)}
+.rp{margin-top:4px;font-size:.82rem;font-weight:700;color:var(--dn)}
+.lv{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;flex-wrap:wrap}
+.lvgo{flex:0 0 auto;border:0;border-radius:10px;background:var(--up);color:#fff;font:inherit;font-weight:700;padding:10px 18px;cursor:pointer}.lvgo:disabled{opacity:.55;cursor:default}
+.lvm{flex:1;min-width:150px;font-size:.85rem;color:var(--mut);line-height:1.6}.lvm .e{color:var(--dn)}
+.sp{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:.86rem;line-height:1.7}.sp b{display:block;font-size:.92rem}.sp .d{color:var(--mut);font-size:.8rem}.sp.r b{color:var(--dn)}.sp.y b{color:#b45309}.sp.g b{color:#15803d}.sp.n b{color:var(--mut)}:root[data-theme=dark] .sp.y b{color:#fbbf24}:root[data-theme=dark] .sp.g b{color:#4ade80}
+
+.seg{position:relative;display:flex;background:rgba(118,118,128,.14);border-radius:11px;padding:2px;margin:0 0 12px;user-select:none;-webkit-user-select:none}
+.seg i{position:absolute;top:2px;bottom:2px;right:2px;width:calc((100% - 4px)/3);background:var(--card);border-radius:9px;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .28s cubic-bezier(.3,.7,.4,1)}
+:root[data-theme=dark] .seg{background:rgba(118,118,128,.28)}:root[data-theme=dark] .seg i{background:#3a3f4b}
+.seg button{position:relative;flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;line-height:1.2;padding:8px 4px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:9px}
+.seg button:not(.on){opacity:.72}
+.tctl{display:flex;gap:8px;margin-bottom:10px}.tctl select{flex:0 0 46%}@media(max-width:420px){.tctl{flex-direction:column}.tctl select{flex:none}}
+.hero{border-radius:18px;padding:16px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#1e3a5f,#2f6fb0);box-shadow:0 8px 20px rgba(30,58,95,.22)}
+.hero.out{background:linear-gradient(135deg,#7c2d12,#c2410c);box-shadow:0 8px 20px rgba(124,45,18,.22)}
+.hero small{display:block;opacity:.85;font-size:.82rem}.hero .big{display:block;font-size:2rem;font-weight:800;letter-spacing:.3px;margin:4px 0 10px}
+.hero .big span{font-size:.95rem;font-weight:600;opacity:.85}
+.kp{display:flex;gap:8px}.kp div{flex:1;background:rgba(255,255,255,.16);border-radius:12px;padding:7px 8px;text-align:center}.kp b{display:block;font-size:1.05rem}.kp span{font-size:.72rem;opacity:.9}
+.grp{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.sr{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sr:active{background:rgba(118,118,128,.12)}
+.sw+.sw{border-top:1px solid var(--line)}
+.sc{flex:0 0 auto;min-width:3.1em;text-align:center;font-size:.72rem;font-weight:700;color:var(--pri);background:rgba(47,111,176,.1);border-radius:7px;padding:3px 5px;direction:ltr}
+.out-on .sc{color:#c2410c;background:rgba(194,65,12,.1)}
+.sn{flex:1;min-width:0;font-weight:600;font-size:.92rem;line-height:1.35}.sn small{display:block;color:var(--mut);font-weight:400;font-size:.75rem;margin-top:1px}
+.sa{text-align:left;white-space:nowrap;font-weight:700;font-size:.95rem}.sa small{display:block;color:var(--mut);font-weight:500;font-size:.72rem}
+.chv{flex:0 0 auto;color:var(--mut);font-size:1.1rem;direction:ltr;unicode-bidi:isolate;transition:transform .25s;transform:rotate(0deg)}.sw.op .chv{transform:rotate(-90deg)}
+.dt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.sw.op .dt{grid-template-rows:1fr}.dt>div{overflow:hidden}
+.ml{margin:0 14px 12px;background:var(--bg);border-radius:12px}
+.mr{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:.85rem}.mr+.mr{border-top:1px solid var(--line)}
+.mr b{direction:ltr}.mr small{display:block;color:var(--mut);font-size:.74rem;margin-top:1px}.mr .v{text-align:left;white-space:nowrap;font-weight:700}
+.tf{display:flex;justify-content:space-between;padding:12px 14px;font-weight:800;border-top:2px solid var(--line);background:rgba(118,118,128,.06)}
+mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.chips span{font-size:.72rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut);white-space:nowrap}
+.chips b{color:var(--ink);font-weight:700}.chips .bl{border-color:#86b7e8;background:rgba(47,111,176,.08)}.chips .bl b{color:var(--pri)}
+.trf{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px}
+.trf button{flex:0 0 auto;border:0;border-radius:10px;background:var(--pri);color:#fff;font:inherit;font-weight:700;font-size:.9rem;padding:9px 16px;cursor:pointer}
+:root[data-theme=dark] .trf button{color:#10151d}.trf button:disabled{opacity:.5;cursor:default}
+.trf div{flex:1;font-size:.8rem;color:var(--mut);line-height:1.5}.trf .e{color:var(--dn);font-weight:600}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.big i{font-style:normal}.hero .big span{color:inherit}
+#s0,#tv{animation:pf .22s ease}@keyframes pf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.it{border-radius:14px}
+.shr{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;font-size:.82rem;font-weight:600;color:var(--mut)}.shr span{white-space:nowrap}
+.shr button{flex:1;border:0;border-radius:10px;background:#FFD000;color:#111;font:inherit;font-size:.9rem;font-weight:800;padding:9px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shr button:active{transform:scale(.97)}.shr button:disabled{opacity:.5}
+.shov{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 14px 24px;overflow:auto}
+.shov img{display:block;max-width:100%;max-height:74vh;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-touch-callout:default}
+.shov .b{display:flex;gap:8px;width:100%;max-width:520px}.shov .b>*{flex:1;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:.95rem;padding:12px 6px;text-align:center;text-decoration:none;cursor:pointer}
+.shov .go{background:#FFD000;color:#111}.shov .go2{background:#fff;color:#111}.shov .b{flex-wrap:wrap}.shov .x{background:#3a3f4b;color:#fff}.shov small{color:#cbd5e1;font-size:.78rem;text-align:center}
+[hidden]{display:none!important}
+</style></head><body><style>.brand{display:block;margin:10px auto 2px;height:40px;width:auto}@media (display-mode:standalone){.brand{margin-top:calc(env(safe-area-inset-top) + 30px)}}</style><img class="brand" src="../logo-s.png?v=2" alt="الهرم" width="110" height="40" decoding="async" onerror="this.remove()"><script>if(window.parent!==window)document.querySelector(".brand").remove()</script><div class="wrap">
+<div class="top"><h1>متابعة التنزيل</h1><button class="theme" id="theme" type="button"></button></div>
+<div id="lock" hidden><input id="pw" type="password" placeholder="كلمة السر" autocomplete="off"><button class="theme" id="enter" style="width:100%;margin-top:10px;padding:12px">فتح</button></div>
+<div id="view" hidden>
+<div class="seg" id="seg" hidden><i id="segi"></i><button type="button" data-s="0" class="on">ملاحظات على التنزيل</button><button type="button" data-s="1">إجمالي التنزيل</button><button type="button" data-s="2">إجمالي المرتجع</button></div><div id="s0"><div class="trf" id="lv" hidden><button id="lvgo" type="button">↻ تحديث</button><div id="lvm"></div></div>
+<div class="ctl"><select id="day"></select><input id="q" type="search" placeholder="🔍 موديل أو مورد"></div>
+<div class="hero"><small id="dl"></small><b class="big"><i id="amt"></i> <span id="of"></span></b><div class="kp"><div><b id="cnt"></b><span>موديل يحتاج مراجعة</span></div></div></div>
+<div class="note" id="rv" style="padding:4px 0 8px"></div><div class="list" id="list"></div><div class="note" id="empty" hidden>لا يوجد في هذا اليوم ما يستدعي المساءلة ✔</div></div></div><div id="tv" hidden><div class="trf" id="trf" hidden><button type="button" id="tgo">↻ تحديث</button><div id="tmsg"></div></div><div class="tctl"><select id="tday"></select><input id="tq" type="search" placeholder="🔍 مورد أو موديل"></div><div class="hero" id="thero"><small id="tlab"></small><b class="big" id="tamt"></b><div class="kp"><div><b id="tdz"></b><span>درزن</span></div><div><b id="tpc"></b><span>قطعة</span></div><div><b id="tns"></b><span>مورد</span></div></div></div><div class="shr" id="shr" hidden><span>📤 صورة للواتساب</span><button type="button" data-shr="0">الموردين</button><button type="button" data-shr="1">الأصناف</button></div><div class="grp" id="tlist"></div><div class="note" id="tnote" hidden></div><div class="err" id="terr"></div></div>
+<div class="err" id="err"></div></div>
+<script>
+const P = {"salt": "LK5IkS/FfJzVCGx0i1pIbw==", "iter": 600000, "index": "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"};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
+const WEEK = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const norm = s => (s || '').toString().toLowerCase().replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+let key = null, idx = null, rows = [], cache = {};
+const unseal = async data => crypto.subtle.decrypt({name: 'AES-GCM', iv: data.slice(0, 12)}, key, data.slice(12));
+const dayLabel = iso => { const [y, m, d] = iso.split('-').map(Number); return WEEK[new Date(y, m - 1, d).getDay()] + ' ' + pad(d) + '/' + pad(m) + '/' + y; };
+const EMBED = (() => { try { return window.self !== window.top; } catch(_){ return true; } })();  // مضمَّنة كتبويب داخل رابط التحلية
+// ---- تنزيلات اليوم المباشرة (زر التحديث): الصفحة الأم تحمل مفتاح الاستعلام فتتولى الطلب والرد وتمرّره هنا (watch: get | refresh) ----
+const todayIso = () => { const t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); };
+let liveSnap = null, liveBusy = false, liveGate = 0, liveErr = '', liveLoaded = false;
+const isLive = () => $('day').value === 'L';
+let prevSnap = null;  // أمس المؤقت: بين منتصف الليل وتثبيت سحب 8:10 لا يكون له يوم محفوظ بعد
+const isPrev = () => $('day').value === 'P';
+const curDate = () => isLive() ? (liveSnap ? liveSnap.date : todayIso()) : isPrev() ? prevSnap.date : idx.days[+$('day').value].date;
+function setPrev(p){
+  const sel = $('day'), old = sel.querySelector('option[value="P"]');
+  if(!p || !p.rows || (idx && idx.days.some(d => d.date === p.date))){ if(old && !isPrev()) old.remove(); return; }
+  prevSnap = p;
+  const o = old || document.createElement('option'); o.value = 'P'; o.textContent = dayLabel(p.date);
+  if(!old) sel.insertBefore(o, sel.children[1] || null);
+  if(isPrev()){ rows = p.rows; draw(); }
+}
+const toParent = m => { try { window.parent.postMessage(m, '*'); } catch(_){} };
+function liveBar(){
+  $('lv').hidden = !(EMBED && isLive()); if($('lv').hidden) return;
+  const wait = Math.ceil((liveGate - Date.now()) / 1000), go = $('lvgo');
+  go.disabled = liveBusy || wait > 0;
+  go.innerHTML = ''; if(liveBusy){ const sp = document.createElement('span'); sp.className = 'spin'; sp.textContent = '↻'; go.append(sp, ' جارٍ…'); } else go.textContent = wait > 0 ? 'بعد ' + wait + ' ث' : '↻ تحديث';
+  const m = $('lvm'); m.textContent = liveSnap ? 'آخر تحديث: ' + liveSnap.at + ' — تنزيلات اليوم حتى هذه اللحظة' : liveLoaded ? 'لم يُجلب شيء لليوم بعد، اضغط تحديث الآن' : 'جارٍ جلب آخر نسخة…';
+  if(liveErr){ const e = document.createElement('div'); e.className = 'e'; e.textContent = liveErr; m.appendChild(e); }
+}
+setInterval(() => { if(liveGate){ liveBar(); if(liveGate <= Date.now()) liveGate = 0; } }, 1000);
+$('lvgo').onclick = () => { if(liveBusy) return; liveBusy = true; liveErr = ''; liveGate = Date.now() + 60000; toParent({watch: 'refresh', since: liveSnap ? liveSnap.taken : 0}); liveBar(); };
+if(EMBED){ document.querySelector('.top').style.display = 'none'; window.addEventListener('message', e => {
+  if(e.source !== window.parent || !e.data) return;
+  if(e.data.theme === 'dark' || e.data.theme === 'light') setTheme(e.data.theme);
+  if('inv' in e.data && INVOK !== !!e.data.inv){ INVOK = !!e.data.inv; if(idx) draw(); }
+  const w = e.data.watch; if(!w) return;
+  if(w === 'snap'){ liveLoaded = true; liveBusy = false; if(e.data.snap) liveSnap = e.data.snap; if(idx) setPrev((liveSnap && liveSnap.prev) || e.data.ysnap || prevSnap); if(idx && isLive()){ rows = liveSnap ? liveSnap.rows : []; $('dl').textContent = 'تنزيل ' + dayLabel(curDate()); draw(); } }
+  else if(w === 'err'){ liveLoaded = true; liveBusy = false; liveErr = e.data.msg || 'تعذّر التحديث'; }
+  liveBar();
+}); }
+function setTheme(m){ document.documentElement.dataset.theme = m; if(!EMBED){ try{ localStorage.setItem('theme', m); }catch(_){} } $('theme').textContent = m === 'dark' ? '☀️ نهاري' : '🌙 ليلي'; }
+let th = 'light'; try { if(localStorage.getItem('theme') === 'dark') th = 'dark'; } catch(_){}
+setTheme(th); $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+async function loadDay(i){
+  const d = idx.days[i]; if(cache[d.date]) return cache[d.date];
+  const r = await fetch('f/' + d.f + '?v=' + d.v); if(!r.ok) throw new Error('http');
+  return cache[d.date] = JSON.parse(new TextDecoder().decode(await unseal(new Uint8Array(await r.arrayBuffer()))));
+}
+// أُرجع كامل التنزيل (أو أكثر) للمستودع = عولج تلقائيًا: أخضر، في الأسفل، ولا يُحسب في العدد والمبلغ (2026-11-19)
+async function shareRow(r, btn){
+  const d = curDate(), t = ['*' + r[3] + '*', r[2] || '—', fmt(r[6]) + ' ريال', r[0] + ' ' + r[1],  // صيغة المستخدم (2026-11-19)
+    d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4), 'التنزيل: ' + fmt(r[5]), 'الرصيد: ' + fmt(r[4])].join(String.fromCharCode(10));
+  const old = btn.textContent; let copied = false;
+  try { await navigator.clipboard.writeText(t); copied = true; } catch(_){}
+  if(navigator.share){ try { await navigator.share({text: t}); return; } catch(x){ if(x.name === 'AbortError') return; } }
+  if(copied){ btn.textContent = '✓ نُسخ النص'; setTimeout(() => btn.textContent = old, 2000); } else alert(t);
+}
+const retDone = r => (r[15] || 0) > 0 && r[15] >= r[5];
+const isDone = r => { if(retDone(r)) return true; try { return localStorage.getItem('rv|' + curDate() + '|' + r[0] + '|' + r[3]) === '1'; } catch(_){ return false; } };
+function cnt(){
+  const all = document.querySelectorAll('#list .it'), d = document.querySelectorAll('#list .it.done').length; $('rv').textContent = d ? 'تمت مراجعة ' + d + ' من ' + all.length : '';
+  const left = rows.filter(r => !isDone(r));  // المراجَع يُطرح من العدد والمبلغ في الأعلى (طلب 2026-10-30)
+  $('cnt').textContent = left.length; $('amt').textContent = fmt(left.reduce((s, r) => s + r[7], 0));
+}
+// «🧾 عليه خصم يدوي» (2026-11-20): الموديل مسجل في صفحة «خصومات يدوية» — بصمات (SHA-256) لا أسماء
+let INVH = null, INVOK = false; const INVK = new Set(), INVS = new WeakSet();  // INVOK: الرابط الأم فيه تبويب «خصومات يدوية»
+const invKey = r => String(r[0]).replace(/[^0-9]/g, '').padStart(4, '0') + '|' + String(r[3]).split(' ').join('').toUpperCase();
+async function invLoad(){ if(!idx || !idx.inv) return; try { const r = await fetch(idx.inv + '?v=' + Date.now(), {cache: 'no-store'}); if(r.ok){ INVH = new Set(await r.json()); draw(); } } catch(_){} }
+async function invScan(rs){
+  if(!INVH || !rs || INVS.has(rs)) return; INVS.add(rs); let hit = false;
+  for(const r of rs){ const k = invKey(r); if(INVK.has(k)) continue;
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('alharam-inv|' + k)))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 20);
+    if(INVH.has(h)){ INVK.add(k); hit = true; } }
+  if(hit) draw();
+}
+// «قوة البيع» (تجربة 2026-11-16): مبيعات الفرع من الفحص اليومي المحفوظ (حتى أمس) — بلا أي استعلام
+const mvKey = (s, m) => String(s).replace(/[^0-9]/g, '').padStart(4, '0') + '|' + String(m).split(' ').join('').toUpperCase();
+const ddmm = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+const rateTxt = x => { if(x >= 1) return (x < 10 ? String(Math.round(x * 10) / 10) : fmt(x)) + ' قطعة يوميًا';
+  const n = Math.round(1 / x); return n <= 1 ? 'قطعة يوميًا تقريبًا' : n === 2 ? 'قطعة كل يومين' : 'قطعة كل ' + n + (n <= 10 ? ' أيام' : ' يومًا'); };
+function spLine(ft, r){
+  const M = idx && idx.mv; if(!M) return; const v = M.m[mvKey(r[0], r[3])]; if(!v) return;
+  const daily = v[0], net = v[1], wd = v[2], rate = wd > 0 ? net / wd : 0, bal = r[4];
+  const box = document.createElement('div'), add = (t, c) => { const e = document.createElement(c ? 'div' : 'b'); if(c) e.className = c; e.textContent = t; box.appendChild(e); };
+  let c = 'n';
+  if(wd < 3 || (net <= 0 && wd < 7)) add('⚪ قوة البيع: جديد في الفرع (' + wd + ' يوم) — لا يكفي للحكم');
+  else if(net <= 0){ c = 'r'; add('🔴 قوة البيع: لم يُبع منه شيء في آخر ' + wd + ' يومًا'); }
+  else { const cover = bal / rate; c = cover >= 30 ? 'r' : cover >= 14 ? 'y' : 'g';
+    add((c === 'r' ? '🔴 الرصيد كثير' : c === 'y' ? '🟡 متوسط' : '🟢 جيد') + ' — يُباع منه ' + rateTxt(rate) + ' (آخر ' + wd + ' يومًا)');
+    add('الرصيد الحالي ' + fmt(bal) + ' يكفي ~' + fmt(Math.max(1, cover)) + ' يومًا بهذا البيع', 'x'); }
+  if(daily.length){ const n = daily.length, tot = daily.reduce((t, x) => t + x[1], 0);
+    const pc = k => k === 1 ? 'قطعة' : k === 2 ? 'قطعتان' : k >= 3 && k <= 10 ? fmt(k) + ' قطع' : fmt(k) + ' قطعة';
+    add('مبيعات ' + (n === 1 ? 'آخر يوم' : n === 2 ? 'آخر يومين' : 'آخر ' + n + ' أيام') + ': ' + (tot ? pc(tot) : 'لا شيء') + ' — ' + daily.map(x => { const [y, m, d] = x[0].split('-').map(Number); return WEEK[new Date(y, m - 1, d).getDay()] + ' ' + x[1]; }).join('، '), 'd'); }  // أسماء الأيام: بلا تداخل التواريخ مع الاتجاه
+  box.className = 'sp ' + c; ft.appendChild(box);
+}
+function draw(){
+  invScan(rows);
+  const q = norm($('q').value), list = $('list'); list.textContent = '';
+  // r = [رمز المورد، اسمه، المجموعة، الموديل، الرصيد الحالي، كمية التنزيل، السعر، المبلغ، مدة الكفاية بالأيام (null = لم يُبع)، المباع في 30 يومًا]
+  const shown = (q ? rows.filter(r => norm(r[3]).includes(q) || norm(r[1]).includes(q) || norm(r[2]).includes(q) || r[0].includes(q)) : rows.slice())
+    .sort((x, y) => (retDone(x) - retDone(y)) || (y[6] || 0) - (x[6] || 0)), hit = rows;  // الأعلى سعرًا أولًا (طلب 2026-11-15)؛ التساوي يبقى بالترتيب السابق
+  $('of').textContent = 'ريال';
+  $('empty').hidden = shown.length > 0;
+  shown.forEach((r, i) => {
+    const it = document.createElement('div'); it.className = 'it';
+    it.innerHTML = '<div class="r1"><input class="ck" type="checkbox" title="تمت المراجعة"><span class="rk"></span><span class="nm"></span></div><div class="st"><div><small>كمية التنزيل</small><b></b></div><div><small>الرصيد الحالي</small><b></b></div></div><div class="ft"></div>';
+    it.querySelector('.rk').textContent = i + 1;
+    const ck = it.querySelector('.ck'), kk = 'rv|' + curDate() + '|' + r[0] + '|' + r[3];
+    try { ck.checked = localStorage.getItem(kk) === '1'; } catch(_){}
+    if(retDone(r)){ ck.checked = true; ck.disabled = true; ck.title = 'عولج: أُرجع للمستودع'; }
+    it.classList.toggle('done', ck.checked);
+    ck.onchange = () => { it.classList.toggle('done', ck.checked); try { if(ck.checked) localStorage.setItem(kk, '1'); else localStorage.removeItem(kk); } catch(_){} cnt(); };
+    const nm = it.querySelector('.nm'); nm.textContent = r[3]; const sm = document.createElement('small'); sm.textContent = r[2] + ' — ' + r[1] + ' (' + r[0] + ')'; nm.appendChild(sm);
+    const b = it.querySelectorAll('.st b'); b[0].textContent = fmt(r[5]); b[1].textContent = fmt(r[4]);
+    const before = r[11], ft = it.querySelector('.ft');
+    ft.innerHTML = '<b></b><br><span></span>';
+    ft.querySelector('b').textContent = r[9] == null ? 'الموجود قبل التنزيل ' + fmt(before) : r[8] == null ? 'لم يُبع منه شيء خلال 30 يومًا' : 'الموجود قبل التنزيل ' + fmt(before) + ' يكفي ' + fmt(r[8]) + ' يومًا';
+    ft.querySelector('b').style.color = 'var(--dn)';
+    if(r[12] != null){ const n = document.createElement('div'), k = r[12]; n.className = 'rp';
+      n.textContent = 'تكرّر تنزيله ' + (r[13] ? (k <= 0 ? 'ولا يظهر أنه بيع منه شيء' : k === 1 ? 'وبيعت منه قطعة على الأقل' : k === 2 ? 'وبيعت منه قطعتان على الأقل' : 'وبيع منه ' + k + ' قطع على الأقل')
+        : (k <= 0 ? 'ولم يُبع منه شيء' : k === 1 ? 'وبيعت منه قطعة واحدة' : k === 2 ? 'وبيعت منه قطعتان' : 'وبيع منه ' + k + ' قطع')) + ' منذ أول تنزيل'; ft.appendChild(n); }  // «على الأقل» 2026-11-15
+    if(r[15] > 0){ const n = document.createElement('div'); n.className = 'rt';
+      n.textContent = (retDone(r) ? '✅ عولج: أُرجع ' + fmt(r[15]) + ' حبة للمستودع' : '↩️ أُرجع منه ' + fmt(r[15]) + ' من ' + fmt(r[5]) + ' حبة للمستودع') + (r[16] ? ' (' + r[16].slice(8, 10) + '/' + r[16].slice(5, 7) + ')' : ''); ft.appendChild(n); }
+    if(INVK.has(invKey(r))){ const n = document.createElement('div'); n.className = 'iv'; n.textContent = '🧾 عليه خصم يدوي (فرق فاتورة): حوّله لصفحة «خصومات يدوية»' + (INVOK ? ' — اضغط لفتح بطاقته' : '');
+      if(INVOK){ n.style.cursor = 'pointer'; n.style.textDecoration = 'underline'; n.onclick = ev => { ev.stopPropagation(); toParent({invOpen: {sup: invKey(r).split('|')[0], model: invKey(r).split('|')[1]}}); }; }
+      ft.appendChild(n); }
+    if(r[14]){ const n = document.createElement('div'); n.className = 'rp'; n.textContent = '🔗 للموديل أكثر من رمز في الفرع: الرصيد والموجود قبل التنزيل مجموع رموزه'; ft.appendChild(n); }  // 2026-11-19
+    if(idx && idx.sets && idx.sets.includes(String(r[0]).replace(/[^0-9]/g, '').padStart(4, '0') + '|' + String(r[3]).split(' ').join('').toUpperCase())){
+      const n = document.createElement('span'); n.className = 'setb'; n.textContent = '🧺 يُباع بالطقم · الرصيد بالحبة'; b[1].parentNode.appendChild(n); }  // داخل صندوق الرصيد (2026-11-18)
+    ft.querySelector('span').textContent = (r[9] == null ? '' : r[8] == null ? 'الموجود قبل التنزيل ' + fmt(before) + ' — ' : 'بيع منه ' + fmt(r[9]) + ' في 30 يومًا — ') + 'السعر ' + fmt(r[6]) + ' ريال';
+    const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'shb'; sh.textContent = '📤 مشاركة';  // طلب 2026-11-19: المسؤول يرسله لعماله
+    sh.onclick = ev => { ev.stopPropagation(); shareRow(r, sh); }; ft.appendChild(sh);
+    spLine(ft, r);
+    list.appendChild(it);
+  });
+  cnt();
+}
+// ---- «إجمالي التنزيل» و«إجمالي المرتجع» (2026-12-06): ملفات محفوظة فقط، بلا أي استعلام ----
+let SEG = 0; const tcache = {};
+const f2 = n => { const r = Math.round(n * 100) / 100; return r.toLocaleString('en-US', {maximumFractionDigits: 2}); };
+const ydayIso = () => { const d = new Date(todayIso() + 'T12:00:00'); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+async function totLoad(t){
+  if(tcache[t.d]) return tcache[t.d];
+  if(String(t.f || '').startsWith('none_')) return {d: t.d, at: '', in: null, out: null, n: {}};  // يوم أضافته الصفحة بلا ملف بعد
+  const r = await fetch('f/' + t.f + '?v=' + t.v); if(!r.ok) throw new Error('http');
+  return tcache[t.d] = JSON.parse(new TextDecoder().decode(await unseal(new Uint8Array(await r.arrayBuffer()))));
+}
+function setSeg(s){
+  SEG = s;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', +b.dataset.s === s));
+  $('segi').style.transform = 'translateX(' + (-s * 100) + '%)';
+  $('s0').hidden = s !== 0; $('tv').hidden = s === 0;
+  if(s){ totDays(); totShow(); }
+}
+function totEnsure(){  // اليوم وأمس من ساعة الجوال: الصفحة المبنية قبل منتصف الليل لا تعرف اليوم الجديد (2026-12-11)
+  [todayIso(), ydayIso()].forEach(d => { if(!idx.tot.some(t => t.d === d)) idx.tot.push({d, f: 'none_' + d + '_' + Math.random().toString(36).slice(2), v: 0, i: false, o: false}); });
+  idx.tot.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+}
+function totDays(){
+  totEnsure();
+  const sel = $('tday'), keep = sel.value, yd = ydayIso(), lst = idx.tot.filter(t => (SEG === 1 ? t.i : t.o) || t.d === todayIso() || t.d === yd);  // اليوم (2026-12-07) وأمس (2026-12-10) يظهران دائمًا في التبويبين
+  sel.innerHTML = ''; lst.forEach(t => { const o = document.createElement('option'); o.value = t.d; o.textContent = (t.d === todayIso() ? 'اليوم — ' : '') + dayLabel(t.d); sel.appendChild(o); });
+  if(lst.some(t => t.d === keep)) sel.value = keep;
+}
+const hl = (el, txt, q) => { const s = String(txt || ''); const i = q ? norm(s).indexOf(q) : -1;
+  if(i < 0 || norm(s).length !== s.length){ el.textContent = s; return; }
+  el.append(s.slice(0, i)); const m = document.createElement('mark'); m.textContent = s.slice(i, i + q.length); el.append(m, s.slice(i + q.length)); };
+async function totShow(){
+  const t = idx.tot.find(x => x.d === $('tday').value), list = $('tlist'), note = $('tnote');
+  $('terr').textContent = ''; list.innerHTML = ''; note.hidden = true; $('shr').hidden = !t || (!t.i && !t.o);
+  $('thero').className = 'hero' + (SEG === 2 ? ' out' : ''); list.className = 'grp' + (SEG === 2 ? ' out-on' : '');
+  const lab = (SEG === 1 ? 'إجمالي التنزيل' : 'إجمالي المرتجع للمستودع') + ' — ';
+  if(!t){ $('tlab').textContent = lab; $('tamt').textContent = '—'; ['tdz', 'tpc', 'tns'].forEach(i => $(i).textContent = '0'); list.hidden = true; note.hidden = false; note.textContent = 'لا توجد بيانات بعد'; return; }
+  let p; try { p = await totLoad(t); } catch(_){ $('terr').textContent = 'تعذّر التحميل، تحقق من الاتصال'; return; }
+  if($('tday').value !== t.d) return;
+  const rows = (SEG === 1 ? p.in : p.out) || [], q = norm($('tq').value);
+  $('tlab').textContent = lab + dayLabel(t.d) + (SEG === 1 && p.at ? ' (حتى الساعة ' + p.at + ')' : '');
+  const by = {};
+  rows.forEach(r => { const s = by[r[0]] || (by[r[0]] = {c: r[0], n: p.n[r[0]] || '', a: 0, q: 0, m: []}); s.a += r[5]; s.q += r[3]; s.m.push(r); });
+  let sups = Object.values(by).sort((a, b) => b.a - a.a);
+  const all = {a: sups.reduce((t, s) => t + s.a, 0), q: sups.reduce((t, s) => t + s.q, 0), n: sups.length};
+  $('tamt').innerHTML = ''; $('tamt').append(fmt(all.a) + ' '); const cur = document.createElement('span'); cur.textContent = 'ريال'; $('tamt').append(cur);
+  $('tdz').textContent = f2(all.q / 12); $('tpc').textContent = fmt(all.q); $('tns').textContent = fmt(all.n);
+  if(!rows.length){ list.hidden = true; note.hidden = false;
+    const yNo = t.d === ydayIso() && (SEG === 1 ? !t.i : !t.o);  // أمس لم يُثبَّت بعد (2026-12-10)
+    const tNo = SEG === 1 && t.d === todayIso() && !t.i;  // اليوم بلا تنزيل مسجَّل بعد (2026-12-11)
+    note.textContent = tNo ? 'لم يُسجَّل تنزيل اليوم بعد' + (EMBED ? '، اضغط «↻ تحديث» لجلبه الآن' : '') : yNo ? 'بيانات أمس تكتمل الساعة 8:10 صباحًا' + (EMBED ?'، أو اضغط «↻ تحديث» الآن' : '') : SEG === 2 && !t.o ? 'مرتجع اليوم يظهر صباح الغد بعد الفحص اليومي' : SEG === 1 ? 'لا تنزيل في هذا اليوم' : 'لا مرتجع في هذا اليوم ✔'; return; }
+  if(q) sups = sups.map(s => { const hit = norm(s.n).includes(q) || s.c.includes(q); const ms = hit ? s.m : s.m.filter(r => norm(r[1]).includes(q) || norm(r[2]).includes(q));
+    return ms.length ? Object.assign({}, s, {m: ms, open: !hit}) : null; }).filter(Boolean);
+  list.hidden = !sups.length; if(!sups.length){ note.hidden = false; note.textContent = 'لا نتائج'; return; }
+  sups.forEach(s => {
+    const w = document.createElement('div'); w.className = 'sw' + (s.open ? ' op' : '');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sr';
+    const c = document.createElement('span'); c.className = 'sc'; c.textContent = s.c;
+    const n = document.createElement('span'); n.className = 'sn'; hl(n, s.n || s.c, q); const ns = document.createElement('small'); ns.textContent = s.m.length + (s.m.length === 1 ? ' موديل' : s.m.length === 2 ? ' موديلان' : s.m.length <= 10 ? ' موديلات' : ' موديلًا'); n.appendChild(ns);
+    const a = document.createElement('span'); a.className = 'sa'; a.textContent = fmt(s.a) + ' ريال'; const as = document.createElement('small'); as.textContent = f2(s.q / 12) + ' درزن'; a.appendChild(as);
+    const ch = document.createElement('span'); ch.className = 'chv'; ch.textContent = '‹';
+    b.append(c, n, a, ch); b.onclick = () => w.classList.toggle('op');
+    const dt = document.createElement('div'); dt.className = 'dt'; const inner = document.createElement('div'); const ml = document.createElement('div'); ml.className = 'ml';
+    s.m.slice().sort((x, y) => y[5] - x[5]).forEach(r => {
+      const mr = document.createElement('div'); mr.className = 'mr';
+      const l = document.createElement('div'); const mb = document.createElement('b'); hl(mb, r[1], q); const sm = document.createElement('small'); hl(sm, r[2] || '', q); l.append(mb, sm);
+      const v = document.createElement('div'); v.className = 'v'; v.textContent = fmt(r[5]); const vs = document.createElement('small'); vs.textContent = 'ريال'; v.appendChild(vs);
+      const ch = document.createElement('div'); ch.className = 'chips';
+      const chip = (t, val, c) => { const e = document.createElement('span'); if(c) e.className = c; e.append(t + ' '); const b = document.createElement('b'); b.textContent = val; e.appendChild(b); ch.appendChild(e); };
+      chip(SEG === 1 ? 'نزل' : 'رجع', fmt(r[3])); chip('السعر', f2(r[4])); chip('الرصيد الآن', r[6] == null ? '—' : fmt(r[6]), 'bl');
+      l.appendChild(ch); mr.append(l, v); ml.appendChild(mr);
+    });
+    inner.appendChild(ml); dt.appendChild(inner); w.append(b, dt); list.appendChild(w);
+  });
+  const tf = document.createElement('div'); tf.className = 'tf'; const t1 = document.createElement('span'); t1.textContent = 'الإجمالي'; const t2 = document.createElement('span');
+  t2.textContent = fmt(sups.reduce((t, s) => t + s.m.reduce((u, r) => u + r[5], 0), 0)) + ' ريال'; tf.append(t1, t2); list.appendChild(tf);
+}
+// ---- 📤 صورة للواتساب (2026-12-10): الصافي = التنزيل − المرتجع، بالموردين أو بالأصناف — لافتة بين صور القروب ----
+const SHF = '-apple-system,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif', shN = v => Math.round(v).toLocaleString('en-US');
+function shBranch(){ if(typeof BR !== 'undefined' && idx.br){ const b = idx.br.find(x => x.b === BR); return b ? b.n : ''; } return idx.bn || ''; }
+function shAgg(p, k){
+  const m = {};
+  const add = (r, f) => { const key = k ? (String(r[2] || '').trim() || 'غير مصنّف') : r[0];
+    const o = m[key] || (m[key] = {n: k ? key : (p.n[r[0]] || r[0]), i: 0, o: 0}); o[f] += r[5]; };
+  (p.in || []).forEach(r => add(r, 'i')); (p.out || []).forEach(r => add(r, 'o'));
+  return Object.values(m).map(x => Object.assign(x, {t: x.i - x.o})).sort((a, b) => b.t - a.t || b.i - a.i);
+}
+function shFit(c, s, w){ s = String(s); if(c.measureText(s).width <= w) return s; while(s.length > 1 && c.measureText(s + '…').width > w) s = s.slice(0, -1); return s.trim() + '…'; }
+function shRR(c, x, y, w, h, r, fill){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fillStyle = fill; c.fill(); }
+function shTxt(c, s, x, y, font, color, align, dir){ c.font = font + ' ' + SHF; c.fillStyle = color; c.textAlign = align || 'center'; c.direction = dir || 'rtl'; c.fillText(s, x, y); }
+function shDraw(p, k, day, brn){
+  const all = shAgg(p, k), MAX = 22; let rows = all;
+  if(all.length > MAX){ const rest = all.slice(MAX - 1), sm = f => rest.reduce((s, x) => s + x[f], 0);
+    rows = all.slice(0, MAX - 1).concat([{n: '+ ' + rest.length + (k ? ' أصناف أخرى' : ' موردين آخرين'), i: sm('i'), o: sm('o'), t: sm('t'), more: 1}]); }
+  const TI = all.reduce((s, x) => s + x.i, 0), TO = all.reduce((s, x) => s + x.o, 0), noOut = p.out == null;
+  const W = 1000, RH = 60, Y0 = 392, H = Y0 + RH * (rows.length + 1) + 24 + 70;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.textBaseline = 'middle';
+  c.fillStyle = '#FFD000'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#111'; for(let x = -40; x < W; x += 56){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 28, 0); c.lineTo(x + 18, 14); c.lineTo(x - 10, 14); c.closePath(); c.fill(); }  // شريط تحذيري يلفت النظر
+  shTxt(c, '📦 صافي التنزيل — ' + (k ? 'الأصناف' : 'الموردين'), W - 40, 76, '800 60px', '#111', 'right');
+  shTxt(c, (brn ? brn + '  •  ' : '') + dayLabel(day), W - 40, 140, '700 38px', '#111', 'right');
+  shRR(c, 30, 182, W - 60, 190, 26, '#111');
+  const cw = (W - 60) / 3, cx = i => W - 30 - cw * (i + .5);
+  [['التنزيل', TI, '#ffffff'], ['المرتجع', TO, '#ff8a65'], ['الصافي', TI - TO, '#FFD000']].forEach(([l, v, col], i) => {
+    shTxt(c, l, cx(i), 226, '700 30px', '#a3a3a3');
+    shTxt(c, shN(v), cx(i), 290, (i === 2 ? '800 62px' : '800 50px'), col, 'center', 'ltr');
+    if(i === 1 && noOut) shTxt(c, 'يكتمل صباح الغد', cx(i), 342, '600 24px', '#a3a3a3');
+  });
+  shTxt(c, '−', W - 30 - cw, 290, '800 54px', '#6b7280', 'center', 'ltr'); shTxt(c, '=', W - 30 - 2 * cw, 290, '800 54px', '#6b7280', 'center', 'ltr');
+  const T = Y0 - 6, tb = RH * (rows.length + 1) + 12; shRR(c, 30, T, W - 60, tb, 22, '#ffffff');
+  const NX = W - 56, C1 = 482, C2 = 318, C3 = 140, NW = NX - C1 - 82;
+  shRR(c, 38, T + 8, W - 76, RH - 6, 14, '#111');
+  const hy = T + 8 + (RH - 6) / 2; shTxt(c, k ? 'الصنف' : 'المورد', NX, hy, '700 28px', '#FFD000', 'right');
+  shTxt(c, 'تنزيل', C1, hy, '700 28px', '#fff'); shTxt(c, 'مرتجع', C2, hy, '700 28px', '#fff'); shTxt(c, 'الصافي', C3, hy, '700 28px', '#FFD000');
+  rows.forEach((r, j) => {
+    const y = T + 8 + RH * (j + 1), my = y + RH / 2;
+    if(j % 2) shRR(c, 38, y + 2, W - 76, RH - 4, 10, '#f3f4f6');
+    c.font = '700 31px ' + SHF; c.direction = 'rtl'; shTxt(c, shFit(c, r.n, NW), NX, my, (r.more ? '600 29px' : '700 31px'), r.more ? '#6b7280' : '#111', 'right');
+    shTxt(c, r.i ? shN(r.i) : '—', C1, my, '600 31px', '#1f2937', 'center', 'ltr');
+    shTxt(c, r.o ? shN(r.o) : '—', C2, my, '600 31px', r.o ? '#c2410c' : '#9ca3af', 'center', 'ltr');
+    shTxt(c, shN(r.t), C3, my, '800 33px', r.t < 0 ? '#b91c1c' : '#15803d', 'center', 'ltr');
+  });
+  const now = new Date(); shTxt(c, 'مركز الهرم  •  ريال  •  ' + pad(now.getHours()) + ':' + pad(now.getMinutes()), W / 2, H - 38, '700 26px', '#111');
+  return cv;
+}
+let shBusy = false;
+async function shMake(k, btn){
+  const t = idx.tot.find(x => x.d === $('tday').value); if(!t || shBusy) return;
+  shBusy = true; btn.disabled = true;
+  try {
+    let p; try { p = await totLoad(t); } catch(_){ $('terr').textContent = 'تعذّر التحميل، تحقق من الاتصال'; return; }
+    if(!(p.in && p.in.length) && !(p.out && p.out.length)){ $('terr').textContent = 'لا تنزيل ولا مرتجع في هذا اليوم'; return; }
+    const cv = shDraw(p, k, t.d, shBranch()), blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .8));
+    const nm = (k ? 'الأصناف' : 'الموردين') + '_' + (shBranch() || 'فرع') + '_' + t.d + '.jpg', url = URL.createObjectURL(blob);
+    const file = typeof File === 'function' ? new File([blob], nm, {type: 'image/jpeg'}) : null;
+    let ov = $('shov'); if(!ov){ ov = document.createElement('div'); ov.id = 'shov'; ov.className = 'shov'; document.body.appendChild(ov); }
+    ov.innerHTML = ''; ov.hidden = false;
+    const img = document.createElement('img'); img.src = url; img.alt = nm;
+    const bar = document.createElement('div'); bar.className = 'b';
+    if(file && navigator.canShare && navigator.canShare({files: [file]})){
+      const s = document.createElement('button'); s.type = 'button'; s.className = 'go'; s.textContent = '📤 مشاركة';
+      s.onclick = () => navigator.share({files: [file]}).catch(() => {}); bar.appendChild(s);
+    } else { const a = document.createElement('a'); a.className = 'go'; a.href = url; a.download = nm; a.textContent = '⬇️ حفظ الصورة'; bar.appendChild(a); }
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = 'إغلاق';
+    x.onclick = () => { ov.hidden = true; ov.innerHTML = ''; URL.revokeObjectURL(url); }; bar.appendChild(x);
+    const hint = document.createElement('small'); hint.textContent = 'أو اضغط مطولًا على الصورة لحفظها أو نسخها';
+    ov.append(bar, img, hint); requestAnimationFrame(() => { try { bar.scrollIntoView({block: 'start'}); } catch(_){} });  // داخل إطار طويل (صفحة المالك)
+  } finally { shBusy = false; btn.disabled = false; }
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-shr]'); if(b) shMake(+b.dataset.shr, b); });
+
+// زر التحديث (روابط الفروع فقط — الصفحة الأم تملك مفتاح الاستعلام): استعلام ERP واحد لتنزيل ومرتجع اليوم، ويُحتسب من حد الاستعلامات
+let tBusy = false, tGate = 0, tErr = '', tAt = '';
+function tBar(){
+  $('trf').hidden = !EMBED; if(!EMBED) return;
+  const wait = Math.ceil((tGate - Date.now()) / 1000), go = $('tgo'); go.disabled = tBusy || wait > 0;
+  go.innerHTML = ''; if(tBusy){ const sp = document.createElement('span'); sp.className = 'spin'; sp.textContent = '↻'; go.append(sp, ' جارٍ…'); }
+  else go.textContent = wait > 0 ? 'بعد ' + wait + ' ث' : '↻ تحديث';
+  const m = $('tmsg'); const sd = $('tday').value; m.textContent = sd === todayIso() ? (tAt ? 'آخر تحديث اليوم: ' + tAt : 'تنزيل ومرتجع اليوم الآن من النظام') : (sd ? 'تنزيل ومرتجع ' + dayLabel(sd) + ' من النظام' : '');
+  const n = document.createElement('div'); n.textContent = 'كل تحديث يُحسب استعلامًا'; m.appendChild(n);
+  if(tErr){ const e = document.createElement('div'); e.className = 'e'; e.textContent = tErr; m.appendChild(e); }
+}
+setInterval(() => { if(tGate){ tBar(); if(tGate <= Date.now()) tGate = 0; } }, 1000);
+function totFresh(p){
+  tcache[p.d] = p; tAt = p.at || tAt;
+  let t = idx.tot.find(x => x.d === p.d); if(!t){ t = {d: p.d, f: '', v: 0}; idx.tot.unshift(t); }
+  t.i = !!p.in; t.o = !!p.out;
+  if(SEG){ const keep = $('tday').value; totDays(); if(keep === p.d || !keep) $('tday').value = p.d; totShow(); }
+}
+if(EMBED) window.addEventListener('message', e => {
+  if(e.source !== window.parent || !e.data || !e.data.watch || !tBusy) return;
+  tBusy = false;
+  if(e.data.watch === 'snap'){ tErr = ''; if(e.data.totp) totFresh(e.data.totp); if(e.data.tot) totFresh(e.data.tot); else tErr = 'لم تصل بيانات الإجمالي، حاول بعد قليل'; }
+  else if(e.data.watch === 'err') tErr = e.data.msg || 'تعذّر التحديث';
+  tBar();
+});
+function totInit(){
+  if(!idx.tot || !idx.tot.length) return;
+  $('tgo').onclick = () => { if(tBusy) return; tBusy = true; tErr = ''; tGate = Date.now() + 60000; toParent({watch: 'refresh', tot: 1, since: liveSnap ? liveSnap.taken : 0, d: $('tday').value});  // اليوم المختار (2026-12-09) tBar();
+    setTimeout(() => { if(tBusy){ tBusy = false; tErr = 'لم يصل رد، حاول بعد قليل'; tBar(); } }, 150000); };
+  tBar();
+  $('seg').hidden = false; document.querySelectorAll('#seg button').forEach(b => b.onclick = () => setSeg(+b.dataset.s));
+  $('tday').onchange = () => { totShow(); tBar(); }; $('tq').oninput = totShow;
+  setSeg(0);  // «ملاحظات على التنزيل» افتراضيًا عند كل فتح (طلب 2026-12-06)
+}
+async function show(v){
+  $('err').textContent = ''; liveBar();
+  if(v === 'L'){ rows = liveSnap ? liveSnap.rows : []; $('dl').textContent = 'تنزيل ' + dayLabel(curDate()); draw(); return; }
+  if(v === 'P'){ rows = prevSnap.rows; $('dl').textContent = 'تنزيل ' + dayLabel(prevSnap.date); draw(); return; }
+  const i = +v;
+  try { rows = await loadDay(i); } catch(_){ $('err').textContent = 'تعذّر تحميل اليوم، تحقق من الاتصال'; return; }
+  $('dl').textContent = 'تنزيل ' + dayLabel(idx.days[i].date); draw();
+}
+async function enter(pw){
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(P.salt), iterations: P.iter, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  const prev = key; key = k;
+  try { idx = JSON.parse(new TextDecoder().decode(await unseal(b64(P.index)))); } catch(e){ key = prev; throw e; }
+  if(!EMBED){ try { localStorage.setItem('mk', pw); } catch(_){} }
+  $('lock').hidden = true; $('view').hidden = false; $('err').textContent = '';
+  const sel = $('day'); idx.days.forEach((d, i) => { const o = document.createElement('option'); o.value = i; o.textContent = dayLabel(d.date); sel.appendChild(o); });
+  sel.onchange = () => show(sel.value); $('q').oninput = draw;
+  if(EMBED){ const o = document.createElement('option'); o.value = 'L'; o.textContent = 'اليوم (مباشر) — ' + dayLabel(todayIso()); sel.insertBefore(o, sel.firstChild); sel.value = 'L'; toParent({watch: 'get'}); }
+  show(EMBED ? 'L' : 0); invLoad(); totInit();
+}
+async function tryKey(pw, silent){
+  try { await enter(pw); return true; }
+  catch(_){ if(silent){ try{ localStorage.removeItem('mk'); }catch(_){} } else $('err').textContent = 'كلمة السر غير صحيحة'; $('lock').hidden = false; return false; }
+}
+$('enter').onclick = () => tryKey($('pw').value.trim(), false);
+$('pw').addEventListener('keydown', e => { if(e.key === 'Enter') tryKey(e.target.value.trim(), false); });
+(async () => {
+  let pw = ''; try { pw = decodeURIComponent(location.hash.slice(1)); } catch(_){}
+  if(!pw){ try { pw = localStorage.getItem('mk') || ''; } catch(_){} }
+  if(pw && await tryKey(pw, true)) return;
+  $('lock').hidden = false;
+})();
+const BUILD = +document.querySelector('meta[name=build]').content; let lastCheck = 0;
+async function checkUpdate(){
+  if(Date.now() - lastCheck < 60000) return; lastCheck = Date.now();
+  try { const r = await fetch(location.pathname + '?v=' + Date.now(), {cache: 'no-store'});
+    const m = (await r.text()).match(/name="build" content="([0-9]+)"/);
+    if(m && +m[1] > BUILD) location.replace(location.pathname + '?v=' + m[1] + location.hash); } catch(_){}
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden) checkUpdate(); });
+checkUpdate();
+</script></body></html>
