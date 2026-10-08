@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="build" content="20270102084839">
+<meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" type="image/png" href="../icon-192.png">
+<title>موديلات بأكثر من رمز</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1f2937;--mut:#6b7280;--pri:#1e3a5f;--line:#e2e8f2;--dn:#b91c1c;--up:#2f7d5c;--dnbg:#fdecec;--upbg:#e8f5ee}
+:root[data-theme=dark]{--bg:#10151d;--card:#18202c;--ink:#e5e9f0;--mut:#9aa6b8;--pri:#7fb0ff;--line:#2a3547;--dn:#f08585;--up:#52b58c;--dnbg:#3a1c1c;--upbg:#173326}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+h1{font-size:1.15rem;margin:0;color:var(--pri)}
+.theme{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.note{color:var(--mut);font-size:.88rem;margin:4px 0 10px;line-height:1.6}
+input{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hd b{font-size:1.15rem;direction:ltr;unicode-bidi:isolate}
+.hd span{color:var(--mut);font-size:.9rem}
+.ds{color:var(--mut);font-size:.85rem;margin:2px 0 8px}
+.cd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;margin-top:5px}
+.cd.n{background:var(--dnbg)}.cd.p{background:var(--upbg)}
+.cd code{font-size:.98rem;direction:ltr;unicode-bidi:isolate}
+.cd small{display:block;color:var(--mut);font-size:.75rem}
+.cd code mark{background:#ffe14d;color:#111;border-radius:3px;padding:0 1px}
+.pr{color:var(--ink);font-weight:600}
+.qty{text-align:center;min-width:52px}.qty small{display:block;color:var(--mut);font-size:.72rem;margin-bottom:1px}
+.cd b{font-size:1.15rem;direction:ltr;unicode-bidi:isolate}.cd.n b{color:var(--dn)}.cd.p b{color:var(--up)}
+.cnt{color:var(--mut);font-size:.9rem;margin-bottom:8px}
+.it.dn{opacity:.8;border-style:dashed}
+.sec{font-size:1rem;color:var(--up);margin:22px 0 4px;padding-top:12px;border-top:2px solid var(--line)}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.ft small{color:var(--mut);font-size:.78rem}
+.chk{padding:8px 16px;border:1px solid var(--pri);border-radius:9px;background:var(--card);color:var(--pri);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chk:disabled{opacity:.6;cursor:default}
+.res{margin-top:8px;padding:8px 10px;border-radius:9px;font-size:.85rem;line-height:1.6;background:var(--bg);color:var(--mut)}
+.res b{color:var(--ink)}
+.demo{background:#fff6d6;color:#6b5200;border:1px solid #f0d77a;border-radius:10px;padding:8px 10px;font-size:.84rem;margin-bottom:10px;line-height:1.6}
+:root[data-theme=dark] .demo{background:#3a3214;color:#f0d77a;border-color:#6b5a1e}
+#gate{max-width:360px;margin:60px auto;text-align:center}#gate input{text-align:center}
+#err{color:var(--dn)}
+</style></head><body><style>.brand{display:block;margin:10px auto 2px;height:40px;width:auto}@media (display-mode:standalone){.brand{margin-top:calc(env(safe-area-inset-top) + 30px)}}</style><img class="brand" src="../logo-s.png?v=2" alt="الهرم" width="110" height="40" decoding="async" onerror="this.remove()"><script>if(window.parent!==window)document.querySelector(".brand").remove()</script><div class="wrap">
+<div class="top"><h1>موديلات بأكثر من رمز</h1><span><button class="theme" id="back" hidden>→ رجوع</button> <button class="theme" id="theme"></button></span></div>
+<div id="gate" hidden><p>أدخل كلمة السر</p><input id="pw" type="password" autocomplete="off"><div id="err"></div></div>
+<div id="view" hidden>
+<div class="note" id="info"></div>
+<input id="q" type="search" placeholder="بحث: موديل أو مورد أو رمز">
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<h2 class="sec">✓ تم تعديله</h2>
+<div class="note">بعد «تحقق» ينزل الموديل المعدَّل هنا ويبقى أسبوعًا ثم يُزال، ويعود إلى أعلى القائمة إن تحرّك رمزه القديم مجددًا.</div>
+<div id="done"></div>
+</div></div>
+<script>
+const P = {"salt": "lTEBbaqlOeLFHZkasb3b5A==", "iter": 600000, "index": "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"};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const $ = id => document.getElementById(id);
+const fmt = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('en-US');
+function setTheme(m){ document.documentElement.dataset.theme = m; try{ localStorage.setItem('theme', m); }catch(_){} $('theme').textContent = m === 'dark' ? '☀️ نهاري' : '🌙 ليلي'; }
+let th = 'light'; try { if(localStorage.getItem('theme') === 'dark') th = 'dark'; } catch(_){}
+// زر «رجوع» حين تُفتح الصفحة من تبويب صفحة المسؤول (مهم في تطبيق الشاشة الرئيسية بلا زر رجوع)
+if(history.length > 1 && document.referrer){ $('back').hidden = false; $('back').onclick = () => history.back(); }
+setTheme(th); $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+const norm = s => String(s).replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+let D = null;
+const dd = iso => { const [y, m, d] = iso.split('-'); return d + '/' + m + '/' + y; };
+function draw(){
+  const q = norm($('q').value.trim()), box = $('list'); box.textContent = '';
+  const match = g => !q || norm(g.model + ' ' + g.sup + ' ' + g.sup_name + ' ' + (g.short || '') + ' ' + g.codes.map(c => c.code).join(' ')).includes(q);
+  const hit = D.items.filter(match);
+  $('cnt').textContent = hit.length + ' موديل' + (D.chk ? ' · التحققات المتبقية اليوم: ' + D.chk.left : '');
+  hit.forEach(g => box.appendChild(card(g, false)));
+  if(!hit.length) box.innerHTML = '<div class="note">لا نتائج</div>';
+  const dn = $('done'); dn.textContent = '';
+  (D.done || []).filter(match).forEach(g => dn.appendChild(card(g, true)));
+  if(!dn.children.length) dn.innerHTML = '<div class="note">لا يوجد بعد.</div>';
+}
+function card(g, isDone){
+    const it = document.createElement('div'); it.className = 'it' + (isDone ? ' dn' : '');
+    const hd = document.createElement('div'); hd.className = 'hd';
+    const b = document.createElement('b'); b.textContent = g.model; const s = document.createElement('span'); s.textContent = (g.short || g.sup_name) + ' (' + g.sup + ')';
+    hd.append(b, s); it.appendChild(hd);
+    const ds = document.createElement('div'); ds.className = 'ds'; ds.textContent = g.desc || ''; it.appendChild(ds);
+    g.codes.forEach(c => {
+      const r = document.createElement('div'); r.className = 'cd ' + (c.bal < 0 ? 'n' : 'p');
+      const l = document.createElement('div'); const code = document.createElement('code');
+      // الخانات التي تختلف عن الرمز الآخر (ذي الإشارة المعاكسة) تُظلَّل بالأصفر
+      const other = (g.codes.find(o => o.code !== c.code && (o.bal < 0) !== (c.bal < 0)) || g.codes.find(o => o.code !== c.code) || {code: c.code}).code;
+      [...c.code].forEach((ch, i) => { if(ch === other[i]) code.append(ch); else { const m = document.createElement('mark'); m.textContent = ch; code.append(m); } });
+      const sm = document.createElement('small');
+      // مختصر (طلب 2026-11-09): مصدر الكمية فقط؛ «sold» في تقرير المبيعات صافٍ (بيع − مرتجع زبون) فالبيع الفعلي = الصافي + المرتجع
+      const parts = [];
+      if(c.src === 'dl') parts.push('تنزيل ' + dd(c.date).slice(0, 5));
+      // حُذف «بيع/مرتجع» من العبارة (طلب 2026-11-09)؛ الكميات (sold/cr/rq) باقية في البيانات
+      sm.textContent = parts.join(' · ');
+      if(c.price){ const pr = document.createElement('span'); pr.className = 'pr'; pr.textContent = (parts.length ? ' · ' : '') + 'السعر ' + (+(+c.price).toFixed(2)); sm.append(pr); }
+      l.append(code, sm);
+      const q = document.createElement('div'); q.className = 'qty';
+      const ql = document.createElement('small'); ql.textContent = 'الكمية';
+      const v = document.createElement('b'); v.textContent = fmt(c.bal); q.append(ql, v); r.append(l, q); it.appendChild(r);
+    });
+    const ft = document.createElement('div'); ft.className = 'ft';
+    const since = document.createElement('small');
+    since.textContent = isDone ? '✓ عُدّل ' + dd(g.fixed_at) : (g.reopened ? '↩ عاد بعد تعديله ' + dd(g.reopened) : '');
+    ft.appendChild(since);
+    if(!isDone && D.chk){
+      const btn = document.createElement('button'); btn.className = 'chk'; btn.textContent = 'تحقق';
+      btn.title = 'اضغط بعد تعديل الرموز في الفرع';
+      btn.onclick = () => check(g, btn, it);
+      ft.appendChild(btn);
+    }
+    it.appendChild(ft);
+    if(g._msg){ const res = document.createElement('div'); res.className = 'res'; res.textContent = g._msg; it.appendChild(res); }
+    return it;
+}
+// ---- «تحقق»: طلب مشفّر عبر ntfy إلى الجهاز الرئيسي ← استعلام واحد خفيف لأرصدة رموز هذا الموديل في الفرع ----
+let PW = '', CK = null;
+async function chKey(){
+  if(CK) return CK;
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(PW), 'PBKDF2', false, ['deriveKey']);
+  CK = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(D.chk.salt), iterations: D.chk.iter, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+  return CK;
+}
+const b64e = u => { let s = ''; u.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+async function check(g, btn, it){
+  let res = it.querySelector('.res');
+  if(!res){ res = document.createElement('div'); res.className = 'res'; it.appendChild(res); }
+  btn.disabled = true; btn.textContent = '⏳ جارٍ الإرسال…'; res.textContent = 'جارٍ إرسال الطلب…';
+  const fail = m => { btn.disabled = false; btn.textContent = 'تحقق'; res.textContent = m; };
+  try {
+    const key = await chKey(), C = D.chk;
+    const id = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+    let done = false;
+    const es = new EventSource(C.base + '/' + C.topic + 'r/sse?since=' + (Math.floor(Date.now() / 1000) - 10));
+    const timer = setTimeout(() => { if(done) return; done = true; es.close(); fail('لم يصل رد. الجهاز الرئيسي قد يكون مغلقًا، حاول لاحقًا.'); }, 600000);
+    es.onmessage = async ev => {
+      let m, o; try { m = JSON.parse(ev.data); o = JSON.parse(m.message || '{}'); } catch(_){ return; }
+      if(done || o.id !== id) return;
+      let r; try { r = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(o.i), additionalData: new TextEncoder().encode(id)}, key, b64(o.c)))); } catch(_){ return; }
+      if(r.ok && 'wait' in r){ btn.textContent = '⏳ جارٍ التحقق…'; res.textContent = r.wait > 0 ? 'في الطابور: قبلك ' + r.wait + '.' : 'جارٍ قراءة أرصدة رموز هذا الموديل في الفرع…'; return; }
+      done = true; clearTimeout(timer); es.close();
+      if(!r.ok){ fail('تعذّر: ' + (r.error || 'خطأ')); return; }
+      if(typeof r.left === 'number') D.chk.left = r.left;
+      if(r.status === 'fixed'){
+        g.codes = r.codes; g.fixed_at = new Date().toISOString().slice(0, 10); g._msg = '✓ تم التعديل (تحقق ' + r.at + '). بقي رمز واحد برصيد.';
+        D.items = D.items.filter(x => x !== g); (D.done = D.done || []).unshift(g);
+      } else {
+        g.codes = r.codes.filter(c => c.bal !== 0).map(c => Object.assign({}, g.codes.find(x => x.code === c.code) || {}, c));
+        g._msg = '✗ لم يُعدَّل بعد (تحقق ' + r.at + '): الأرصدة أعلاه هي الحالية الآن.';
+      }
+      draw();
+    };
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const body = new TextEncoder().encode(JSON.stringify({id, ts: Math.floor(Date.now() / 1000), k: 'chk', m: g.key}));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, body));
+    await new Promise(r => setTimeout(r, 700));  // ليتصل الاستماع قبل الإرسال
+    const resp = await fetch(C.base + '/' + C.topic + 'q', {method: 'POST', body: JSON.stringify({i: b64e(iv), c: b64e(ct)})});
+    if(!resp.ok) throw new Error('send');
+    btn.textContent = '⏳ أُرسل…'; res.textContent = 'أُرسل الطلب، بانتظار الرد…';
+  } catch(_){ fail('تعذّر الإرسال، تأكد من الاتصال وحاول مرة أخرى.'); }
+}
+async function enter(pw){
+  PW = pw;
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(P.salt), iterations: P.iter, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  const data = b64(P.index);
+  D = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: data.slice(0, 12)}, key, data.slice(12))));
+  $('gate').hidden = true; $('view').hidden = false;
+  $('info').textContent = 'فرع ' + D.branch + ': موديل له أكثر من رمز برصيد (سالبًا أو موجبًا؛ الرمز برصيد صفر لا يُحسب). الخانات المختلفة بين الرمزين بالأصفر. المتابعة من ' + dd(D.from) + ' إلى ' + dd(D.to) + '، آخر تحديث ' + D.at + '. بعد تعديل الرموز في الفرع اضغط «تحقق».';
+  draw();
+}
+$('q').oninput = draw;
+(async () => {
+  let pw = ''; try { pw = decodeURIComponent(location.hash.slice(1)); } catch(_){}
+  if(pw){ try { await enter(pw); return; } catch(_){} }
+  $('gate').hidden = false;
+  $('pw').onkeydown = async e => { if(e.key !== 'Enter') return; try { await enter($('pw').value); } catch(_){ $('err').textContent = 'كلمة السر غير صحيحة'; } };
+})();
+</script></body></html>
